@@ -2,14 +2,40 @@
 // 에디터 여백에 있는 <icon src="AllIcons.Actions.Execute"/> 아이콘을 클릭하세요.
 public class Main {
     public static void main(String[] args) {
-        //TIP 캐럿을 강조 표시된 텍스트에 놓고 <shortcut actionId="ShowIntentionActions"/>을(를) 누르면
-        // IntelliJ IDEA이(가) 수정을 제안하는 것을 확인할 수 있습니다.
-        System.out.printf("Hello and welcome!");
+        Account kim = new Account("Kim");
+        kim.addPoint(100);
+        System.out.println(kim.usePoint(30));
+        System.out.println(kim.usePoint(200));
+        kim.show();
+    }
+}
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP <shortcut actionId="Debug"/>을(를) 눌러 코드 디버그를 시작하세요. 1개의 <icon src="AllIcons.Debugger.Db_set_breakpoint"/> 중단점을 설정해 드렸습니다
-            // 언제든 <shortcut actionId="ToggleLineBreakpoint"/>을(를) 눌러 중단점을 더 추가할 수 있습니다.
-            System.out.println("i = " + i);
+class Account{
+    int point;
+    String name;
+
+    Account(String name){
+        this(name, 0);
+    }
+
+    Account(String name, int point){
+        this.name = name;
+        this.point = point;
+    }
+
+    boolean usePoint(int use){
+        if (point >= use){
+            point -= use;
+            return true;
         }
+        return false;
+    }
+
+    void addPoint(int add){
+        point += add;
+    }
+
+    void show(){
+        System.out.println(name + " : " + point);
     }
 }
