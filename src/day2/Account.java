@@ -21,6 +21,7 @@ public class Account {
 
     public boolean addPoint(int point){
         if (point > 0 && point <= MAX_POINT - this.point) {
+            //this.point를 MAX에서 뺀 이유는 만약 point + this.point 하게 되면 21억 이상 숫자 넣으면 오버플로우되서 마이너스가 되서 통과되기 때문
             this.point += point;
             return true;
         }
